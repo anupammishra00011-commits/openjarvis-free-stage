@@ -11,7 +11,8 @@ services:
     startCommand: npm start
     autoDeployTrigger: off
     envVars:
+      # Optional. openjarvis-rag-preview was suspended and is being deleted,
+      # so the Blueprint no longer links to it. Set a new internal URL in the
+      # Render dashboard if needed; without it the service runs with no database.
       - key: DATABASE_URL
-        fromDatabase:
-          name: openjarvis-rag-preview
-          property: connectionString
+        sync: false
